@@ -87,7 +87,7 @@ async def main():
         f"📖 VERSET DU JOUR — {date_label}\n\n"
         f"« {verse} »\n{reference}\n\n"
         "Prenons un instant pour méditer cette Parole et la mettre en pratique aujourd'hui. "
-        "Que nous enseigne ce verset ? Partage ta réflexion en commentaire.\\n\\n"
+        "Que nous enseigne ce verset ? Partage ta réflexion en commentaire.\n\n"
         "#MaranathaGospel #VersetDuJour #ParoleDeDieu #Foi #Bénin"
     )
     post_id = publish_photo(path, caption)
