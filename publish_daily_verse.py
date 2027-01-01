@@ -40,8 +40,8 @@ async def fetch_site_png(target_date):
             )
             verse_text = (await section.locator(".scripture").first.inner_text()).strip()
             paragraphs = await section.locator("p").all_inner_texts()
-            reference = next((x.strip() for x in paragraphs if re.search(r"\\d+\\.\\d+", x) and len(x.strip()) < 80), "")
-            date_label = next((x.strip() for x in paragraphs if re.search(r"\\b\\d{1,2}\\b", x) and re.search(r"[a-zA-ZÀ-ÿ]", x) and len(x.strip()) < 60), "")
+            reference = next((x.strip() for x in paragraphs if re.search(r"\d+\.\d+", x) and len(x.strip()) < 80), "")
+            date_label = next((x.strip() for x in paragraphs if re.search(r"\b\d{1,2}\b", x) and re.search(r"[a-zA-ZÀ-ÿ]", x) and len(x.strip()) < 60), "")
             if not verse_text or not reference or not date_label:
                 raise RuntimeError(f"Impossible de lire le verset/date sur le site. Référence={reference!r}, date={date_label!r}")
             button = section.get_by_role("button", name="Télécharger l'image", exact=True)
@@ -55,7 +55,7 @@ async def fetch_site_png(target_date):
             output = Path("daily-verse.png")
             await download.save_as(output)
             raw = output.read_bytes()
-            if len(raw) < 10_000 or not raw.startswith(b"\\x89PNG\\r\\n\\x1a\\n"):
+            if len(raw) < 10_000 or not raw.startswith(b"\x89PNG\r\n\x1a\n"):
                 raise RuntimeError("Le fichier téléchargé n'est pas un PNG valide ou semble incomplet.")
             return output, verse_text, reference, date_label, filename
         finally:
@@ -84,8 +84,8 @@ async def main():
     today = local_date()
     path, verse, reference, date_label, filename = await fetch_site_png(today)
     caption = (
-        f"📖 VERSET DU JOUR — {date_label}\\n\\n"
-        f"« {verse} »\\n{reference}\\n\\n"
+        f"📖 VERSET DU JOUR — {date_label}\n\n"
+        f"« {verse} »\n{reference}\n\n"
         "Prenons un instant pour méditer cette Parole et la mettre en pratique aujourd'hui. "
         "Que nous enseigne ce verset ? Partage ta réflexion en commentaire.\\n\\n"
         "#MaranathaGospel #VersetDuJour #ParoleDeDieu #Foi #Bénin"
