@@ -9,13 +9,16 @@ Ce dépôt récupère le visuel PNG original depuis le bouton « Télécharger l
 
 GitHub Actions peut démarrer avec quelques minutes de décalage ; le cron ne garantit pas une exécution à la seconde.
 
-## Secrets GitHub indispensables
+## Secret GitHub indispensable
 
-Dans Settings → Secrets and variables → Actions → New repository secret, créer :
+Dans Settings → Secrets and variables → Actions → New repository secret, créer le secret :
 
-Créer uniquement le secret `FB_PAGE_ACCESS_TOKEN` : jeton d'accès de Page valide, avec les permissions Meta `pages_manage_posts`, `pages_read_engagement` et `pages_show_list`, demandé par une personne ayant la tâche de création de contenu sur la Page. L'identifiant de la Page MARANATHA GOSPEL est déjà configuré dans le workflow.
+- Nom : `FB_PAGE_ACCESS_TOKEN`
+- Valeur : un jeton d'accès de Page Facebook valide, avec les permissions Meta `pages_manage_posts`, `pages_read_engagement` et `pages_show_list`.
 
-Ne jamais placer le jeton dans le code, un commit, un journal ou une conversation. Ne pas utiliser un jeton utilisateur à la place du jeton de Page.
+L'identifiant de la Page MARANATHA GOSPEL est déjà configuré dans le workflow. Le jeton doit être un jeton de Page, pas un jeton utilisateur.
+
+Ne jamais placer le jeton dans le code, un commit, un journal ou une conversation. Ne pas le communiquer à qui que ce soit.
 
 ## Fonctionnement
 
@@ -25,4 +28,6 @@ Si la date, la référence, le bouton ou le PNG ne peuvent pas être vérifiés,
 
 ## Mise en service
 
-Après ajout des deux secrets, lancer une exécution manuelle depuis l'onglet Actions. Une exécution réussie affiche l'identifiant du post Facebook dans les logs. Vérifier ensuite le post sur la Page.
+Après ajout du secret `FB_PAGE_ACCESS_TOKEN`, lancer une exécution manuelle depuis l'onglet Actions. Une exécution réussie affiche l'identifiant du post Facebook dans les logs. Vérifier ensuite le post sur la Page.
+
+La première exécution doit servir de test supervisé. Le script et les sélecteurs du site doivent être validés dans les logs avant de considérer l'automatisation comme opérationnelle.
