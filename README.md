@@ -13,8 +13,7 @@ GitHub Actions peut démarrer avec quelques minutes de décalage ; le cron ne ga
 
 Dans Settings → Secrets and variables → Actions → New repository secret, créer :
 
-1. `FB_PAGE_ID` : identifiant numérique de la Page Facebook MARANATHA GOSPEL.
-2. `FB_PAGE_ACCESS_TOKEN` : jeton d'accès de Page valide, avec les permissions Meta `pages_manage_posts`, `pages_read_engagement` et `pages_show_list`, demandé par une personne ayant la tâche de création de contenu sur la Page.
+Créer uniquement le secret `FB_PAGE_ACCESS_TOKEN` : jeton d'accès de Page valide, avec les permissions Meta `pages_manage_posts`, `pages_read_engagement` et `pages_show_list`, demandé par une personne ayant la tâche de création de contenu sur la Page. L'identifiant de la Page MARANATHA GOSPEL est déjà configuré dans le workflow.
 
 Ne jamais placer le jeton dans le code, un commit, un journal ou une conversation. Ne pas utiliser un jeton utilisateur à la place du jeton de Page.
 
